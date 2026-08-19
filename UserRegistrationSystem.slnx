@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DataAccessLayer/DataAccessLayer.csproj" />
+  <Project Path="PresentationLayer/PresentationLayer.csproj" Id="83c00529-42f1-4680-90d5-edcab4ac64e3" />
+  <Project Path="ServiceLayer/ServiceLayer.csproj" Id="1efc9733-bfc5-4d0d-afb3-0c9663a0803d" />
+</Solution>
