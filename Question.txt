@@ -1,0 +1,88 @@
+Problem Statement
+Introduction: 
+ 
+ABC Event management group is an event management company.  The company allows people to register and participate in various group events. Currently, people who want to participate in these activities, call ABC Event management group on their phone and register themselves.
+ 
+Objective:
+ 
+ABC Event management group is now planning to automate the User Registration process and want to create a new website to accept online registrations by creating a “User Registration System” (URS).
+ 
+Requirements:
+ 
+The first iteration requires the developers to complete admin functionality. Admin users will view existing user’s details in home page, edit user info and add a new user’s details [ this is in case some users still use phone call for registration].
+ 
+Design Specifications:
+ 
+The Application will follow the following design specification approach.
+Use multi-layer architecture (Presentation Layer, Data Access Layer & Service Layer)
+Use Data Annotations to perform necessary validations on MVC model classes.
+Use Entity Framework Core for implementing Data Access Layer
+Use structured exception handling.
+Adhere to .NET Core coding standards and naming conventions.
+ 
+Data or Sample Input:
+Data Access Layer
+ Add a Model Folder and add below classes.
+ 
+Add Model Class UserDetails with below Properties.
+Id (int, primary key, Identity(1,1))
+FirstName (string, length(35), Required)
+LastName (string, length(35), Required)
+EmailId (string, length(50), Required)
+Password (string, length(15), Required)
+IsActive (bool, Required)
+ 
+Add UserDetailDbContext.cs class which contains following.
+Inheritance from DbContext class of Entity Core framework.
+override OnConfiguring method to declare the connection string of database.
+Properties of DbSet<UserDetail> collection type as a Database table entity
+ 
+Add Repository Interface IRepository with below Specification:
+public bool AddUser(UserDetail userDetail)
+public bool EditUser(UserDetail userDetail)
+public UserDetail GetUser(int id)
+public List<UserDetail> GetUsersList()
+Add Repository class  which is implementing IRepository Interface.
+Migration
+Migration step will create the UserDetails table physically in SQL server database.
+Add Packages from Nuget Package Manager
+Microsoft.EntityFrameworkCore
+Microsoft.EntityFrameworkCore.SqlServer
+Microsoft.EntityFrameworkCore.Tools
+Database:       
+After Migration Step the below table will be generated in SQL Server
+UserDetails
+ 
+Id
+Identity (1,1) NOT NULL Primary Key
+FirstName
+[varchar] (35) NOT NULL
+LastName
+[varchar] (35) NOT NULL
+EmailId
+[varchar] (50) NOT NULL
+Password
+[varchar] (15) NOT NULL
+IsActive
+[bit] NOT NULL, default value: true
+ 
+MVC
+Create MVC model class called User which maps to the UserDetails class. Apply the following data annotations:
+ 
+Id field should be key field.
+FirstName, LastName, EmailId and Password should be required fields.
+First Name’s length should be less than 35.
+Last Name’s length should be less than 35.
+Email Id’s length should be less than 50.
+Password’s length should be less than 15.
+Password value should be hidden.
+IsActive value should be true by default.
+Note: Home page should not display password column.
+ 
+Create MVC controller class and implement below action methods,
+ 
+public ActionResult Index() – To get and display all user details from data access method.
+public ActionResult Create() - To redirect to create new page.
+public ActionResult Create(User user) – POST implementation of above method.
+public ActionResult Edit(int id) - To get details of selected user and display them in editable format
+public ActionResult Edit(User user) – POST implementation of above method
